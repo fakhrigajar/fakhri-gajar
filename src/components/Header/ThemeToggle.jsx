@@ -1,9 +1,11 @@
 import { useTheme } from "../../context/theme";
+import { useLanguage } from "../../context/language";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === "dark";
-  const label = `Switch to ${isDark ? "light" : "dark"} mode`;
+  const label = t(isDark ? "theme.toLight" : "theme.toDark");
 
   return (
     <button

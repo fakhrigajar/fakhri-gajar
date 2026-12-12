@@ -4,6 +4,7 @@ import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
 import SectionHeading from "../Custom/SectionHeading";
 import FormField from "./FormField";
+import { useLanguage } from "../../context/language";
 
 const EMPTY_INPUTS = {
   name: "",
@@ -13,12 +14,14 @@ const EMPTY_INPUTS = {
 };
 
 const INFO_TITLES = {
-  "ri-map-pin-line": "Location",
-  "ri-mail-line": "Email",
-  "ri-phone-fill": "Phone",
+  "ri-map-pin-line": "contact.info.location",
+  "ri-mail-line": "contact.info.email",
+  "ri-phone-fill": "contact.info.phone",
 };
 
 function Contact() {
+  const { t, localize } = useLanguage();
+  const { description, infos, socials } = localize(contactDetail);
   const [inputs, setInputs] = useState(EMPTY_INPUTS);
   const [isSending, setIsSending] = useState(false);
   const form = useRef();
@@ -29,7 +32,7 @@ function Contact() {
   const sendMail = (e) => {
     e.preventDefault();
     if (Object.values(inputs).some((value) => value.trim() === "")) {
-      toast.warning("Please fill all the inputs");
+      toast.warning(t("contact.fillAll"));
       return;
     }
 
@@ -39,11 +42,11 @@ function Contact() {
         publicKey: "bzj7XofiRWUJhFwDn",
       })
       .then(() => {
-        toast.success("Message sent succesfully");
+        toast.success(t("contact.sent"));
         setInputs(EMPTY_INPUTS);
       })
       .catch((error) => {
-        toast.error("There is an error!");
+        toast.error(t("contact.error"));
         console.log(error);
       })
       .finally(() => setIsSending(false));
@@ -52,7 +55,10 @@ function Contact() {
   return (
     <section id="contact" className="relative">
       <div className="container-page flex flex-col items-center gap-14">
-        <SectionHeading title="Have a project" highlight="in mind?" />
+        <SectionHeading
+          title={t("contact.title")}
+          highlight={t("contact.highlight")}
+        />
 
         <div
           data-aos="fade-up"
@@ -71,21 +77,21 @@ function Contact() {
 
               <div className="relative">
                 <h3 className="text-2xl font-semibold text-text-primary sm:text-3xl">
-                  Let&apos;s get in touch
+                  {t("contact.heading")}
                 </h3>
                 <p className="mt-4 leading-relaxed text-text-secondary">
-                  {contactDetail.description}
+                  {description}
                 </p>
 
                 <ul className="mt-8 flex flex-col gap-5">
-                  {contactDetail.infos.map((info, index) => (
+                  {infos.map((info, index) => (
                     <li key={index} className="group flex items-center gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-primaryOverlay text-xl text-primary transition-all duration-300 group-hover:-rotate-6 group-hover:bg-brand group-hover:text-onBrand">
                         <i aria-hidden="true" className={info.icon}></i>
                       </span>
                       <span className="flex min-w-0 flex-col">
                         <span className="text-xs font-medium uppercase tracking-wider text-text-muted">
-                          {INFO_TITLES[info.icon] || "Info"}
+                          {t(INFO_TITLES[info.icon] ?? "contact.info.other")}
                         </span>
                         {info.icon === "ri-mail-line" ? (
                           <a
@@ -105,9 +111,11 @@ function Contact() {
                 </ul>
 
                 <div className="mt-10">
-                  <p className="text-sm text-text-muted">Connect with me</p>
+                  <p className="text-sm text-text-muted">
+                    {t("contact.connect")}
+                  </p>
                   <div className="mt-3 flex gap-3">
-                    {contactDetail.socials.map((social, index) => (
+                    {socials.map((social, index) => (
                       <a
                         key={index}
                         target="_blank"
@@ -135,13 +143,13 @@ function Contact() {
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <FormField
-                  label="Your Name"
+                  label={t("contact.fields.name")}
                   name="name"
                   value={inputs.name}
                   onChange={handleChange}
                 />
                 <FormField
-                  label="Email"
+                  label={t("contact.fields.email")}
                   name="email"
                   type="email"
                   value={inputs.email}
@@ -149,13 +157,13 @@ function Contact() {
                 />
               </div>
               <FormField
-                label="Subject"
+                label={t("contact.fields.subject")}
                 name="subject"
                 value={inputs.subject}
                 onChange={handleChange}
               />
               <FormField
-                label="Message"
+                label={t("contact.fields.message")}
                 name="message"
                 value={inputs.message}
                 onChange={handleChange}
@@ -172,11 +180,11 @@ function Contact() {
                       aria-hidden="true"
                       className="ri-loader-4-line animate-spin text-base"
                     ></i>
-                    Sending...
+                    {t("contact.sending")}
                   </>
                 ) : (
                   <>
-                    Send message
+                    {t("contact.send")}
                     <i
                       aria-hidden="true"
                       className="ri-send-plane-2-line text-base transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1"

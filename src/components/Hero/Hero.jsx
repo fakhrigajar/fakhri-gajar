@@ -10,11 +10,12 @@ import {
 import GridPattern from "../Custom/GridPattern";
 import CountUp from "../Custom/CountUp";
 import { cn } from "../../lib/utils";
+import { useLanguage } from "../../context/language";
 
 const stats = [
-  { label: "Projects built", value: projects.length },
-  { label: "Certificates", value: certificates.length },
-  { label: "Technologies", value: skills.length },
+  { key: "projects", value: projects.length, suffix: "+" },
+  { key: "certificates", value: certificates.length },
+  { key: "technologies", value: skills.length },
 ];
 
 const gridSquares = [
@@ -33,6 +34,9 @@ const gridSquares = [
 ];
 
 function Hero() {
+  const { lang, t, localize } = useLanguage();
+  const { description, roles } = localize(about);
+
   return (
     <section
       id="about"
@@ -57,22 +61,22 @@ function Hero() {
             className="flex flex-col gap-1"
           >
             <span className="text-2xl font-medium text-text-secondary sm:text-3xl">
-              Hi, I am
+              {t("hero.greeting")}
             </span>
             <span className="text-gradient animate-gradient-x pb-2 text-5xl font-bold leading-[1.05] sm:text-6xl desktop:text-7xl">
               {about.name}
             </span>
           </h1>
 
-          {about.roles?.length > 0 && (
+          {roles?.length > 0 && (
             <div
               data-aos="fade-up"
               data-aos-delay="200"
               className="mt-3 flex min-h-[2.5rem] items-center gap-2 font-display text-xl font-semibold text-text-secondary sm:text-2xl desktop:text-[28px]"
             >
-              I am a
+              {t("hero.rolePrefix")}
               <span className="text-primary">
-                <Typewriter words={about.roles} loop={0} cursor />
+                <Typewriter key={lang} words={roles} loop={0} cursor />
               </span>
             </div>
           )}
@@ -82,7 +86,7 @@ function Hero() {
             data-aos-delay="300"
             className="mt-5 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg"
           >
-            {about.description}
+            {description}
           </p>
 
           <div
@@ -96,14 +100,14 @@ function Hero() {
               rel="noreferrer"
               href={about.resume}
             >
-              Check Resume
+              {t("hero.resume")}
               <i
                 aria-hidden="true"
                 className="ri-arrow-right-up-line text-base"
               ></i>
             </a>
             <a className="btn btn-ghost no-underline" href="#contact">
-              Contact me
+              {t("hero.contact")}
             </a>
             <div className="flex items-center gap-2 sm:ml-2">
               {socials.map((social) => (
@@ -128,15 +132,15 @@ function Hero() {
           >
             {stats.map((stat) => (
               <div
-                key={stat.label}
+                key={stat.key}
                 className="flex flex-col items-center gap-1 px-2 desktop:items-start desktop:px-6 desktop:first:pl-0"
               >
                 <dt className="order-2 text-xs text-text-muted sm:text-sm">
-                  {stat.label}
+                  {t(`hero.stats.${stat.key}`)}
                 </dt>
                 <dd className="order-1 font-display text-3xl font-bold text-text-primary sm:text-4xl">
                   <CountUp end={stat.value} />
-                  {stat.label == "Projects built" ? "+" : ""}
+                  {stat.suffix}
                 </dd>
               </div>
             ))}
@@ -148,13 +152,13 @@ function Hero() {
 
       <a
         href="#skills"
-        aria-label="Scroll to skills"
+        aria-label={t("hero.scrollLabel")}
         className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-text-muted no-underline transition-colors hover:text-primary desktop:tall:flex"
       >
         <span className="flex h-9 w-[22px] justify-center rounded-full border-2 border-current pt-1.5">
           <span className="h-2 w-1 animate-scroll-wheel rounded-full bg-current"></span>
         </span>
-        Scroll
+        {t("hero.scroll")}
       </a>
     </section>
   );

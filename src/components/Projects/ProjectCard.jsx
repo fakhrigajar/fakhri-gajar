@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { skills as skillIcons } from "../../data/constants";
+import { useLanguage } from "../../context/language";
 
 const MAX_VISIBLE_SKILLS = 4;
 
@@ -18,6 +19,7 @@ const getSkillIcon = (skillName) => {
 };
 
 function ProjectCard({ projectsList, index }) {
+  const { t } = useLanguage();
   const { name, category, image, skills, links } = projectsList;
   const [liveLink, sourceLink] = links;
   const visibleSkills = skills.slice(0, MAX_VISIBLE_SKILLS);
@@ -30,7 +32,7 @@ function ProjectCard({ projectsList, index }) {
           href={liveLink}
           target="_blank"
           rel="noreferrer"
-          aria-label={`View ${name} live`}
+          aria-label={t("projects.viewLiveLabel", { name })}
           className="relative m-2 mb-0 overflow-hidden rounded-2xl bg-surface-1"
         >
           <div className="h-[200px]">
@@ -54,7 +56,7 @@ function ProjectCard({ projectsList, index }) {
 
           <span className="absolute bottom-4 left-1/2 flex -translate-x-1/2 translate-y-4 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#141222] opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <i aria-hidden="true" className="ri-external-link-line"></i>
-            View Live
+            {t("projects.viewLive")}
           </span>
         </a>
 
@@ -69,7 +71,7 @@ function ProjectCard({ projectsList, index }) {
                   href={sourceLink}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`${name} source code`}
+                  aria-label={t("projects.sourceLabel", { name })}
                   className="icon-btn h-9 w-9 text-base"
                 >
                   <i aria-hidden="true" className="ri-github-line"></i>
@@ -79,7 +81,7 @@ function ProjectCard({ projectsList, index }) {
                 href={liveLink}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Open ${name}`}
+                aria-label={t("projects.openLabel", { name })}
                 className="icon-btn h-9 w-9 text-base"
               >
                 <i aria-hidden="true" className="ri-arrow-right-up-line"></i>

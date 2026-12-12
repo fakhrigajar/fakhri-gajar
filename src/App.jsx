@@ -3,26 +3,25 @@ import "./assets/styles/style.css";
 import "./assets/styles/tailwind.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ConfigProvider } from "antd";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
-import Hero from "./components/Hero/Hero";
-import Projects from "./components/Projects/Projects";
-import Skills from "./components/Skills/Skills";
 import { useEffect } from "react";
 import Aos from "aos";
 import "aos/dist/aos.css";
-import Contact from "./components/Contact/Contact";
 import WorkWithMe from "./components/Contact/WorkWithMe";
 import { ToastContainer } from "react-toastify";
-import Education from "./components/Education/Education";
-import Journey from "./components/Journey/Journey";
-import Certificates from "./components/Certificates/Certificates";
 import BackgroundEffects from "./components/Custom/BackgroundEffects";
+import Home from "./pages/Home";
+import AchievementPage from "./pages/AchievementPage";
 import { antdThemes } from "./lib/antdTheme";
 import { useTheme } from "./context/theme";
+import { useLanguage } from "./context/language";
 
 function App() {
   const { theme } = useTheme();
+  const { homePath } = useLanguage();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     Aos.init({
@@ -34,6 +33,11 @@ function App() {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     });
   }, []);
+
+  // Pick up the animated elements of the page that was just opened.
+  useEffect(() => {
+    Aos.refreshHard();
+  }, [pathname]);
 
   return (
     <ConfigProvider theme={antdThemes[theme]}>
@@ -50,16 +54,16 @@ function App() {
         theme={theme}
       />
       <BackgroundEffects />
-      <Header />
-      <main>
-        <Hero />
-        <Skills />
-        <Projects />
-        <Education />
-        <Journey />
-        <Certificates />
-        <Contact />
-      </main>
+      {/* Keyed so its scroll spy finds the sections of the page that is open. */}
+      <Header key={pathname} />
+      {/* English at the root, Azerbaijani under /az (see src/i18n/languages.js). */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/achievements/:slug" element={<AchievementPage />} />
+        <Route path="/az" element={<Home />} />
+        <Route path="/az/achievements/:slug" element={<AchievementPage />} />
+        <Route path="*" element={<Navigate to={homePath} replace />} />
+      </Routes>
       <Footer />
       <WorkWithMe />
     </ConfigProvider>

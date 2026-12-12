@@ -1,7 +1,9 @@
 import PropTypes from "prop-types";
 import { formatDateRange } from "../../lib/dateRange";
+import { useLanguage } from "../../context/language";
 
 function EducationCard({ educationList, index }) {
+  const { lang, t } = useLanguage();
   const { institution, degree = "", date } = educationList;
   const [level, field] = degree.includes(" / ")
     ? degree.split(" / ")
@@ -22,7 +24,7 @@ function EducationCard({ educationList, index }) {
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-1/80 px-3 py-1 font-mono text-[11px] text-text-secondary">
             <i aria-hidden="true" className="ri-calendar-line"></i>
-            {formatDateRange(date)}
+            {formatDateRange(date, lang, t("experience.present"))}
           </span>
         </div>
 
@@ -41,7 +43,7 @@ function EducationCard({ educationList, index }) {
         {isOngoing && (
           <span className="relative inline-flex w-fit items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <span className="live-dot"></span>
-            Currently studying
+            {t("education.studying")}
           </span>
         )}
       </article>

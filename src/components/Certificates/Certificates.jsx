@@ -2,6 +2,7 @@ import { useState } from "react";
 import { certificates } from "../../data/constants";
 import CertificateCard from "./CertificateCard";
 import SectionHeading from "../Custom/SectionHeading";
+import { useLanguage } from "../../context/language";
 
 const INITIAL_VISIBLE = 6;
 
@@ -49,6 +50,7 @@ function byDateDesc(a, b) {
 const sortedCertificates = [...certificates].sort(byDateDesc);
 
 function Certificates() {
+  const { t } = useLanguage();
   const [showAll, setShowAll] = useState(false);
   const visibleCertificates = showAll
     ? sortedCertificates
@@ -67,9 +69,9 @@ function Certificates() {
     <section id="certificates" className="relative">
       <div className="container-page flex flex-col items-center gap-14">
         <SectionHeading
-          title="Licenses &"
-          highlight="Certificates"
-          description="Courses and skill certifications I have earned along the way."
+          title={t("certificates.title")}
+          highlight={t("certificates.highlight")}
+          description={t("certificates.description")}
         />
 
         <div className="grid w-full gap-6 sm:grid-cols-2 desktop:grid-cols-3">
@@ -91,8 +93,8 @@ function Certificates() {
             className="btn btn-ghost group"
           >
             {showAll
-              ? "Show less"
-              : `Show all ${sortedCertificates.length} certificates`}
+              ? t("certificates.showLess")
+              : t("certificates.showAll", { count: sortedCertificates.length })}
             <i
               aria-hidden="true"
               className={`ri-arrow-down-s-line text-lg transition-transform duration-300 ${

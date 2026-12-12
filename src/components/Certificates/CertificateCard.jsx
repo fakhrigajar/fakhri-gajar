@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
+import { useLanguage } from "../../context/language";
 
 function CertificateCard({ certificate, index, revealed = false }) {
+  const { t, formatDate } = useLanguage();
   const { title, issuer, date, image } = certificate;
 
   // Cards added by "Show all" animate in with CSS; the initial ones use AOS.
@@ -18,7 +20,7 @@ function CertificateCard({ certificate, index, revealed = false }) {
           href={image}
           target="_blank"
           rel="noreferrer"
-          aria-label={`View ${title} certificate`}
+          aria-label={t("certificates.viewLabel", { title })}
           className="relative m-2 mb-0 block overflow-hidden rounded-2xl bg-surface-1"
         >
           <img
@@ -33,7 +35,7 @@ function CertificateCard({ certificate, index, revealed = false }) {
 
           <span className="absolute bottom-4 left-1/2 flex -translate-x-1/2 translate-y-4 items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#141222] opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             <i aria-hidden="true" className="ri-zoom-in-line"></i>
-            View Certificate
+            {t("certificates.view")}
           </span>
         </a>
 
@@ -45,7 +47,7 @@ function CertificateCard({ certificate, index, revealed = false }) {
             </span>
             {date && (
               <span className="shrink-0 font-mono text-[11px] text-text-muted">
-                {date}
+                {formatDate(date)}
               </span>
             )}
           </div>

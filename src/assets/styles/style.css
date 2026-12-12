@@ -216,6 +216,68 @@ section {
   }
 }
 
+/* ---------- Achievements ---------- */
+
+/* Medal colors: gold, silver and bronze for the top three, the brand gradient for any other award. */
+.tier-gold {
+  --tier-light: 254 240 138;
+  --tier-dark: 245 158 11;
+  --tier-ink: 69 39 0;
+}
+
+.tier-silver {
+  --tier-light: 241 245 249;
+  --tier-dark: 113 128 150;
+  --tier-ink: 30 41 59;
+}
+
+.tier-bronze {
+  --tier-light: 253 186 116;
+  --tier-dark: 180 83 9;
+  --tier-ink: 67 20 7;
+}
+
+.tier-brand {
+  --tier-light: var(--color-gold);
+  --tier-dark: var(--color-tangerine);
+  --tier-ink: 28 20 0;
+}
+
+.medal {
+  color: rgb(var(--tier-ink));
+  background: linear-gradient(145deg, rgb(var(--tier-light)) 12%, rgb(var(--tier-dark)) 88%);
+  box-shadow:
+    inset 0 0 0 4px rgb(255 255 255 / 0.3),
+    inset 0 -8px 16px rgb(0 0 0 / 0.12),
+    0 18px 40px -14px rgb(var(--tier-dark) / 0.8);
+}
+
+.medal-dot {
+  background: linear-gradient(145deg, rgb(var(--tier-light)), rgb(var(--tier-dark)));
+  box-shadow: 0 0 8px rgb(var(--tier-dark) / 0.7);
+}
+
+/* Thin rotating ring around the medal. */
+.medal-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgb(var(--tier-dark)),
+    transparent 30%,
+    rgb(var(--tier-light)) 50%,
+    transparent 80%,
+    rgb(var(--tier-dark))
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+}
+
+/* Stands in for a photo when an achievement has none. */
+.achievement-cover {
+  background:
+    radial-gradient(circle at 50% 45%, rgb(var(--tier-dark) / 0.24), transparent 62%),
+    rgb(var(--color-surface-1));
+}
+
 /* ---------- Third-party theming ---------- */
 
 .Toastify {

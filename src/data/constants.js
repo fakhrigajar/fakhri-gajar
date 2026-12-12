@@ -54,50 +54,64 @@ import safaviStemImg from "../assets/images/certificates/stem.png";
 import generativeAiImg from "../assets/images/certificates/generative-ai.png";
 import codeForFutureImg from "../assets/images/certificates/code-for-future.png";
 
+import milliHakatonTeam931Img from "../assets/images/achievements/milli-hakaton-2025-team-9-31.jpg";
+import milliHakatonTeam932Img from "../assets/images/achievements/milli-hakaton-2025-team-9-32.jpg";
+import rcCodeHasanImg from "../assets/images/achievements/rc-code-2026-hasan-talibzade.jpg";
+import rcCodeAmirImg from "../assets/images/achievements/rc-code-2026-amir-huseyn.jpg";
+import rcCodePoladImg from "../assets/images/achievements/rc-code-2026-polad-bextiyarzade.jpg";
+import codingOlympiadPoladImg from "../assets/images/achievements/coding-olympiad-2026-polad-bextiyarzade.jpg";
+import codingOlympiadAmirImg from "../assets/images/achievements/coding-olympiad-2026-amir-huseyn.jpg";
+
 export const navigations = [
   {
-    label: "About",
+    label: { en: "About", az: "Haqqımda" },
     value: "#about",
   },
   {
-    label: "Skills",
+    label: { en: "Skills", az: "Bacarıqlar" },
     value: "#skills",
   },
 
   {
-    label: "Projects",
+    label: { en: "Projects", az: "Layihələr" },
     value: "#projects",
   },
   {
-    label: "Journey",
+    label: { en: "Journey", az: "Karyera" },
     children: [
       {
-        label: "Education",
+        label: { en: "Education", az: "Təhsil" },
         value: "#education",
       },
       {
-        label: "Experience",
+        label: { en: "Experience", az: "Təcrübə" },
         value: "#experience",
       },
       {
-        label: "Certificates",
+        label: { en: "Certificates", az: "Sertifikatlar" },
         value: "#certificates",
       },
     ],
   },
   {
-    label: "Contact me",
+    label: { en: "Achievements", az: "Nailiyyətlər" },
+    value: "#achievements",
+  },
+  {
+    label: { en: "Contact me", az: "Əlaqə" },
     value: "#contact",
   },
 ];
 
 export const contactDetail = {
-  description:
-    "Want to get in touch? I'd love to hear from you. Feel free to use the contact form ",
+  description: {
+    en: "Want to get in touch? I'd love to hear from you. Feel free to use the contact form.",
+    az: "Əlaqə saxlamaq istəyirsiniz? Sizdən xəbər almağa şad olaram. Əlaqə formasından rahatlıqla istifadə edə bilərsiniz.",
+  },
   infos: [
     {
       icon: "ri-map-pin-line",
-      label: "Baku, Azerbaijan",
+      label: { en: "Baku, Azerbaijan", az: "Bakı, Azərbaycan" },
     },
     {
       icon: "ri-mail-line",
@@ -157,9 +171,15 @@ export const contactDetail = {
 export const about = {
   name: "Fakhri Gajar",
   nativeName: "Fəxri Qacar",
-  description:
-    "I’m a passionate Frontend Developer focused on crafting clean, responsive, and user-friendly web interfaces. I love turning ideas into interactive digital experiences using modern web technologies.",
-  roles: ["Frontend Developer", "Coder", "Programmer"],
+  description: {
+    en: "I’m a passionate Frontend Developer focused on crafting clean, responsive, and user-friendly web interfaces. I love turning ideas into interactive digital experiences using modern web technologies.",
+    az: "Təmiz, responsiv və istifadəçi dostu veb interfeyslər yaratmağa fokuslanmış, işini sevən Frontend Developerəm. Müasir veb texnologiyaları ilə ideyaları interaktiv rəqəmsal təcrübələrə çevirməyi sevirəm.",
+  },
+  // Typed after "I am a" (English) and "Mən" (Azerbaijani) in the hero.
+  roles: {
+    en: ["Frontend Developer", "Coder", "Programmer"],
+    az: ["Frontend Developerəm", "proqramçıyam", "kod yazıram"],
+  },
   resume:
     "https://drive.google.com/file/d/1OF5OBRZb6AWol0lO9-q3QW_BKwSN17Jf/view?usp=sharing",
   image: meImg,
@@ -189,7 +209,7 @@ export const skills = [
 
 export const experiences = [
   {
-    position: "ICT Instructor",
+    position: { en: "ICT Instructor", az: "İKT müəllimi" },
     company: "Hadaf Stars Campus",
     image: hscImg,
     date: { start: "Sep 2025", end: "", ongoing: true },
@@ -217,7 +237,10 @@ export const experiences = [
     ],
   },
   {
-    position: "Frontend Developer (Startup)",
+    position: {
+      en: "Frontend Developer (Startup)",
+      az: "Frontend Developer (Startap)",
+    },
     company: "NEXT US",
     image: companyImg,
     date: { start: "May 2024", end: "August 2024", ongoing: false },
@@ -235,7 +258,10 @@ export const experiences = [
     ],
   },
   {
-    position: "Frontend Developer (Intern)",
+    position: {
+      en: "Frontend Developer (Intern)",
+      az: "Frontend Developer (Təcrübəçi)",
+    },
     company: "JET Academy",
     image: jetAcademyImg,
     date: { start: "May 2024", end: "June 2024", ongoing: false },
@@ -254,13 +280,25 @@ export const experiences = [
 
 export const educations = [
   {
-    institution: "Azerbaijan Technical University",
-    degree: "Master / Multichannel Telecommunications Engineering",
+    institution: {
+      en: "Azerbaijan Technical University",
+      az: "Azərbaycan Texniki Universiteti",
+    },
+    degree: {
+      en: "Master / Multichannel Telecommunications Engineering",
+      az: "Magistr / Çoxkanallı telekommunikasiya mühəndisliyi",
+    },
     date: { start: "Sep 2025", end: "", ongoing: true },
   },
   {
-    institution: "Azerbaijan State Oil and Industry University",
-    degree: "Bachelor / Radiotechnic and Telecommunications Engineering",
+    institution: {
+      en: "Azerbaijan State Oil and Industry University",
+      az: "Azərbaycan Dövlət Neft və Sənaye Universiteti",
+    },
+    degree: {
+      en: "Bachelor / Radiotechnic and Telecommunications Engineering",
+      az: "Bakalavr / Radiotexnika və telekommunikasiya mühəndisliyi",
+    },
     date: { start: "Sep 2021", end: "Jun 2025", ongoing: false },
   },
 ];
@@ -269,42 +307,42 @@ export const projects = [
   {
     name: "ChessCraft",
     image: chessCraftImg,
-    category: "Web App",
+    category: { en: "Web App", az: "Veb tətbiq" },
     skills: ["HTML", "CSS", "Javascript", "React JS", "Tailwind CSS"],
     links: ["https://chesscraft-app.vercel.app/"],
   },
   {
     name: "FITB Algo",
     image: fitbAlgoImg,
-    category: "Education",
+    category: { en: "Education", az: "Təhsil" },
     skills: ["HTML", "CSS", "Javascript", "React JS", "Tailwind CSS"],
     links: ["https://fitbalgo-quiz.vercel.app/"],
   },
   {
     name: "Dolphin Book",
     image: dolphinBookImg,
-    category: "E-Commerce APP",
+    category: { en: "E-Commerce APP", az: "E-ticarət tətbiqi" },
     skills: ["HTML", "CSS", "Javascript", "React JS", "Tailwind CSS"],
     links: ["https://dolphin-az.netlify.app/"],
   },
   {
     name: "Modshop",
     image: modshopImg,
-    category: "Warehouse App",
+    category: { en: "Warehouse App", az: "Anbar tətbiqi" },
     skills: ["HTML", "CSS", "Javascript", "React JS", "Tailwind CSS"],
     links: ["https://modshopaz.netlify.app/"],
   },
   {
     name: "CodeLingo",
     image: codelingoImg,
-    category: "E-Learning",
+    category: { en: "E-Learning", az: "Onlayn təhsil" },
     skills: ["HTML", "CSS", "Javascript", "React JS", "Tailwind CSS"],
     links: ["https://codelingo-app.netlify.app/"],
   },
   {
     name: "FITB Movies",
     image: fitbMoviesImg,
-    category: "Web App",
+    category: { en: "Web App", az: "Veb tətbiq" },
     skills: [
       "HTML",
       "CSS",
@@ -324,7 +362,7 @@ export const projects = [
   {
     name: "FITB NotePad +",
     image: fitbNotepadImg,
-    category: "Web App",
+    category: { en: "Web App", az: "Veb tətbiq" },
     skills: [
       "HTML",
       "CSS",
@@ -341,7 +379,7 @@ export const projects = [
   {
     name: "FITB Game",
     image: fitbGameImg,
-    category: "E-Commerce",
+    category: { en: "E-Commerce", az: "E-ticarət" },
     skills: ["HTML", "CSS", "Javascript", "SASS/SCSS"],
     links: [
       "https://fitbgame.netlify.app/",
@@ -351,7 +389,7 @@ export const projects = [
   {
     name: "Jersey Store",
     image: jerseyStoreImg,
-    category: "E-Commerce",
+    category: { en: "E-Commerce", az: "E-ticarət" },
     skills: [
       "HTML",
       "CSS",
@@ -370,7 +408,7 @@ export const projects = [
   {
     name: "FITB Finder",
     image: fitbFinderImg,
-    category: "Web App",
+    category: { en: "Web App", az: "Veb tətbiq" },
     skills: ["HTML", "CSS", "Javascript", "SASS/SCSS", "React JS", "Axios"],
     links: [
       "https://fitbfinder.netlify.app/",
@@ -475,6 +513,288 @@ export const certificates = [
     issuer: "CodeForFuture",
     date: "Jan 2025",
     image: codeForFutureImg,
+  },
+];
+
+// Student achievements. Each one is a card in the "Achievements" section and has
+// its own page at /achievements/<slug> (/az/achievements/<slug> in Azerbaijani).
+// Cards appear in the order listed here.
+//
+// Text shown to visitors can be one string for both languages, or { en: "...", az: "..." }.
+//
+//   slug         Unique id used in the page URL: lowercase letters, numbers and dashes.
+//   title        Headline shown on the card and the page.
+//   award        Result as text: "1st place", "Gold medal", "Finalist", "Best Design award"...
+//   place        Optional. 1, 2 or 3 gives the gold, silver or bronze style; leave it out otherwise.
+//   category     Hackathon, Olympiad, Competition, Robotics, Project or Certificate
+//                (in English: it picks the icon, and the label is translated for you).
+//   students     Names of the students. Team results list every member.
+//   team         Optional team name.
+//   ranking      Optional standing in an overall ranking, e.g. "19th in the country".
+//   event, organizer
+//   date         In English, e.g. "17 May 2026": month names are translated for you.
+//   summary      One or two sentences for the card.
+//   description  Paragraphs for the detail page.
+//   skills       Optional list of technologies or subjects.
+//   images       Optional. The first one is the card cover; the page shows them all.
+//                Without images the card shows a medal instead.
+//   links        Optional list of { label, url }: the project, a news article, the results table...
+const MILLI_HAKATON_2025 = {
+  en: "Məktəblilərarası Milli Hakaton is a national inter-school programming competition organized by Algoritmika. The 2025 edition ran from 29 November to 1 December.",
+  az: "Məktəblilərarası Milli Hakaton Algoritmikanın təşkil etdiyi ölkə miqyaslı proqramlaşdırma müsabiqəsidir. 2025-ci il hakatonu 29 noyabr – 1 dekabr tarixlərində keçirildi.",
+};
+
+const RC_CODE_2026 = {
+  en: "RC Code is an online programming competition held by Robot Challenge Azerbaijan with the support of the Ministry of Youth and Sports of Azerbaijan and Azercell. This edition took place on 17 May 2026.",
+  az: "RC Code Azərbaycan Respublikası Gənclər və İdman Nazirliyinin və Azercell-in dəstəyi ilə Robot Challenge Azerbaijan tərəfindən keçirilən onlayn proqramlaşdırma yarışmasıdır. Yarışma 17 may 2026-cı il tarixində keçirildi.",
+};
+
+const CODING_OLYMPIAD_2026 = {
+  en: "The International Coding Olympiad is organized by Main Team Organization in collaboration with Codementum and CodeCombat. Its 6th edition (2026–2027) was held on 28 November 2026.",
+  az: "Beynəlxalq Kodlaşdırma Olimpiadası Main Team Organization tərəfindən Codementum və CodeCombat ilə birgə təşkil olunur. Olimpiadanın 6-cı mövsümü (2026–2027) 28 noyabr 2026-cı il tarixində keçirildi.",
+};
+
+const MILLI_HAKATON_TITLE = (place) => ({
+  en: `${place.en} at Məktəblilərarası Milli Hakaton`,
+  az: `Məktəblilərarası Milli Hakatonda ${place.az}`,
+});
+
+const CODING_OLYMPIAD = {
+  title: {
+    en: "Bronze medal at the International Coding Olympiad",
+    az: "Beynəlxalq Kodlaşdırma Olimpiadasında bürünc medal",
+  },
+  event: {
+    en: "6th International Coding Olympiad, Computer Science category",
+    az: "6-cı Beynəlxalq Kodlaşdırma Olimpiadası, Computer Science kateqoriyası",
+  },
+  links: [
+    {
+      label: { en: "Coding Olympiad website", az: "Coding Olympiad saytı" },
+      url: "https://www.codingolympiad.org",
+    },
+  ],
+};
+
+const RC_CODE_EVENT = {
+  en: "RC Code, Scratch category",
+  az: "RC Code, Scratch kateqoriyası",
+};
+
+const SILVER_MEDAL = { en: "Silver medal", az: "Gümüş medal" };
+const BRONZE_MEDAL = { en: "Bronze medal", az: "Bürünc medal" };
+
+export const achievements = [
+  {
+    slug: "milli-hakaton-2025-team-9-31",
+    title: MILLI_HAKATON_TITLE({ en: "2nd place", az: "2-ci yer" }),
+    award: { en: "2nd place", az: "2-ci yer" },
+    place: 2,
+    category: "Hackathon",
+    students: [
+      "Tuncay Cəfərli",
+      "Əhməd Naim",
+      "Rəvan Cahangirli",
+      "Tunar Hacızadə",
+    ],
+    team: "9_31",
+    event: "Məktəblilərarası Milli Hakaton",
+    organizer: "Algoritmika",
+    date: "29 Nov – 1 Dec 2025",
+    summary: {
+      en: "Team 9_31 took 2nd place at the national inter-school hackathon organized by Algoritmika.",
+      az: "9_31 komandası Algoritmikanın təşkil etdiyi Məktəblilərarası Milli Hakatonda 2-ci yeri tutdu.",
+    },
+    description: {
+      en: [
+        MILLI_HAKATON_2025.en,
+        "Tuncay, Əhməd, Rəvan and Tunar competed as team 9_31 and finished in 2nd place. Each member received a certificate for the result. I was the team's mentor during the hackathon.",
+      ],
+      az: [
+        MILLI_HAKATON_2025.az,
+        "Tuncay, Əhməd, Rəvan və Tunar 9_31 komandası olaraq yarışdı və 2-ci yeri tutdu. Komandanın hər üzvü bu nəticəyə görə sertifikatla təltif olundu. Hakaton boyu komandanın mentoru mən idim.",
+      ],
+    },
+    images: [milliHakatonTeam931Img],
+  },
+  {
+    slug: "milli-hakaton-2025-team-9-32",
+    title: MILLI_HAKATON_TITLE({ en: "3rd place", az: "3-cü yer" }),
+    award: { en: "3rd place", az: "3-cü yer" },
+    place: 3,
+    category: "Hackathon",
+    students: [
+      "Üzeyir İsrafilzadə",
+      "Tuncay Paşayev",
+      "Münəvvər Zeynallı",
+      "Musa Səftərzadə",
+    ],
+    team: "9_32",
+    event: "Məktəblilərarası Milli Hakaton",
+    organizer: "Algoritmika",
+    date: "29 Nov – 1 Dec 2025",
+    summary: {
+      en: "Team 9_32 took 3rd place at the national inter-school hackathon organized by Algoritmika.",
+      az: "9_32 komandası Algoritmikanın təşkil etdiyi Məktəblilərarası Milli Hakatonda 3-cü yeri tutdu.",
+    },
+    description: {
+      en: [
+        MILLI_HAKATON_2025.en,
+        "Üzeyir, Tuncay, Münəvvər and Musa competed as team 9_32 and finished in 3rd place. Each member received a certificate for the result. I was the team's mentor during the hackathon.",
+      ],
+      az: [
+        MILLI_HAKATON_2025.az,
+        "Üzeyir, Tuncay, Münəvvər və Musa 9_32 komandası olaraq yarışdı və 3-cü yeri tutdu. Komandanın hər üzvü bu nəticəyə görə sertifikatla təltif olundu. Hakaton boyu komandanın mentoru mən idim.",
+      ],
+    },
+    images: [milliHakatonTeam932Img],
+  },
+  {
+    slug: "coding-olympiad-2026-polad-bextiyarzade",
+    title: CODING_OLYMPIAD.title,
+    award: BRONZE_MEDAL,
+    place: 3,
+    category: "Olympiad",
+    students: ["Polad Bəxtiyarzadə"],
+    event: CODING_OLYMPIAD.event,
+    organizer: "Main Team Organization",
+    date: "28 Nov 2026",
+    summary: {
+      en: "Polad won a bronze medal in the Computer Science category of the 6th International Coding Olympiad.",
+      az: "Polad 6-cı Beynəlxalq Kodlaşdırma Olimpiadasının Computer Science kateqoriyasında bürünc medal qazandı.",
+    },
+    description: {
+      en: [
+        CODING_OLYMPIAD_2026.en,
+        "Polad competed in the Computer Science category in the grade 4 group and was awarded a bronze medal.",
+      ],
+      az: [
+        CODING_OLYMPIAD_2026.az,
+        "Polad Computer Science kateqoriyasında 4-cü siniflər arasında yarışdı və bürünc medala layiq görüldü.",
+      ],
+    },
+    images: [codingOlympiadPoladImg],
+    links: CODING_OLYMPIAD.links,
+  },
+  {
+    slug: "coding-olympiad-2026-amir-huseyn",
+    title: CODING_OLYMPIAD.title,
+    award: BRONZE_MEDAL,
+    place: 3,
+    category: "Olympiad",
+    students: ["Amir Huseyn"],
+    event: CODING_OLYMPIAD.event,
+    organizer: "Main Team Organization",
+    date: "28 Nov 2026",
+    summary: {
+      en: "Amir won a bronze medal in the Computer Science category of the 6th International Coding Olympiad.",
+      az: "Amir 6-cı Beynəlxalq Kodlaşdırma Olimpiadasının Computer Science kateqoriyasında bürünc medal qazandı.",
+    },
+    description: {
+      en: [
+        CODING_OLYMPIAD_2026.en,
+        "Amir competed in the Computer Science category in the grade 5 group and was awarded a bronze medal.",
+      ],
+      az: [
+        CODING_OLYMPIAD_2026.az,
+        "Amir Computer Science kateqoriyasında 5-ci siniflər arasında yarışdı və bürünc medala layiq görüldü.",
+      ],
+    },
+    images: [codingOlympiadAmirImg],
+    links: CODING_OLYMPIAD.links,
+  },
+  {
+    slug: "rc-code-2026-hasan-talibzade",
+    title: {
+      en: "Silver medal at Robot Challenge Azerbaijan",
+      az: "Robot Challenge Azerbaijan yarışmasında gümüş medal",
+    },
+    award: SILVER_MEDAL,
+    place: 2,
+    category: "Competition",
+    students: ["Həsən Talıbzadə"],
+    ranking: { en: "19th in the country", az: "Ölkə üzrə 19-cu yer" },
+    event: RC_CODE_EVENT,
+    organizer: "Robot Challenge Azerbaijan",
+    date: "17 May 2026",
+    summary: {
+      en: "Həsən won a silver medal certificate (Second Prize) in the Scratch category and placed 19th in the national ranking.",
+      az: "Həsən Scratch kateqoriyasında gümüş medal sertifikatı (Second Prize) qazandı və ölkə reytinqində 19-cu yeri tutdu.",
+    },
+    description: {
+      en: [
+        RC_CODE_2026.en,
+        "Həsən competed in the Scratch category, won the Second Prize award and placed 19th in the national ranking.",
+      ],
+      az: [
+        RC_CODE_2026.az,
+        "Həsən Scratch kateqoriyasında yarışaraq \"Second Prize\" nominasiyasını qazandı və ölkə reytinqində 19-cu yeri tutdu.",
+      ],
+    },
+    skills: ["Scratch"],
+    images: [rcCodeHasanImg],
+  },
+  {
+    slug: "rc-code-2026-amir-huseyn",
+    title: {
+      en: "Bronze medal at Robot Challenge Azerbaijan",
+      az: "Robot Challenge Azerbaijan yarışmasında bürünc medal",
+    },
+    award: BRONZE_MEDAL,
+    place: 3,
+    category: "Competition",
+    students: ["Amir Huseyn"],
+    ranking: { en: "31st in the country", az: "Ölkə üzrə 31-ci yer" },
+    event: RC_CODE_EVENT,
+    organizer: "Robot Challenge Azerbaijan",
+    date: "17 May 2026",
+    summary: {
+      en: "Amir won a bronze medal certificate (Third Prize) in the Scratch category and placed 31st in the national ranking.",
+      az: "Amir Scratch kateqoriyasında bürünc medal sertifikatı (Third Prize) qazandı və ölkə reytinqində 31-ci yeri tutdu.",
+    },
+    description: {
+      en: [
+        RC_CODE_2026.en,
+        "Amir competed in the Scratch category, won the Third Prize award and placed 31st in the national ranking.",
+      ],
+      az: [
+        RC_CODE_2026.az,
+        "Amir Scratch kateqoriyasında yarışaraq \"Third Prize\" nominasiyasını qazandı və ölkə reytinqində 31-ci yeri tutdu.",
+      ],
+    },
+    skills: ["Scratch"],
+    images: [rcCodeAmirImg],
+  },
+  {
+    slug: "rc-code-2026-polad-bextiyarzade",
+    title: {
+      en: "Bronze medal at Robot Challenge Azerbaijan",
+      az: "Robot Challenge Azerbaijan yarışmasında bürünc medal",
+    },
+    award: BRONZE_MEDAL,
+    place: 3,
+    category: "Competition",
+    students: ["Polad Bəxtiyarzadə"],
+    ranking: { en: "35th in the country", az: "Ölkə üzrə 35-ci yer" },
+    event: RC_CODE_EVENT,
+    organizer: "Robot Challenge Azerbaijan",
+    date: "17 May 2026",
+    summary: {
+      en: "Polad won a bronze medal certificate (Third Prize) in the Scratch category and placed 35th in the national ranking.",
+      az: "Polad Scratch kateqoriyasında bürünc medal sertifikatı (Third Prize) qazandı və ölkə reytinqində 35-ci yeri tutdu.",
+    },
+    description: {
+      en: [
+        RC_CODE_2026.en,
+        "Polad competed in the Scratch category, won the Third Prize award and placed 35th in the national ranking.",
+      ],
+      az: [
+        RC_CODE_2026.az,
+        "Polad Scratch kateqoriyasında yarışaraq \"Third Prize\" nominasiyasını qazandı və ölkə reytinqində 35-ci yeri tutdu.",
+      ],
+    },
+    skills: ["Scratch"],
+    images: [rcCodePoladImg],
   },
 ];
 

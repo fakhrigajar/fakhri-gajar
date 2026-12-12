@@ -1,18 +1,21 @@
 import { skills } from "../../data/constants";
 import SkillCard from "./SkillCard";
 import SectionHeading from "../Custom/SectionHeading";
+import { useLanguage } from "../../context/language";
 
 const half = Math.ceil(skills.length / 2);
 const skillRows = [skills.slice(0, half), skills.slice(half)];
 
 function Skills() {
+  const { t } = useLanguage();
+
   return (
     <section id="skills" className="relative">
       <div className="container-page flex flex-col items-center gap-14">
         <SectionHeading
-          title="My"
-          highlight="Skills"
-          description="Here are some of my skills on which I have been working on for the past 2 years."
+          title={t("skills.title")}
+          highlight={t("skills.highlight")}
+          description={t("skills.description")}
         />
       </div>
 

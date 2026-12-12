@@ -1,7 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import { Sling as Hamburger } from "hamburger-react";
 import { navigations, socials } from "../../data/constants";
 import ThemeToggle from "./ThemeToggle";
+import LanguageSwitch from "./LanguageSwitch";
+import SectionLink from "../Custom/SectionLink";
+import { useLanguage } from "../../context/language";
+import { stripLanguage } from "../../i18n/languages";
 
 function Header() {
   const [activeSection, setActiveSection] = useState("");
@@ -10,9 +15,18 @@ function Header() {
   const [openGroupIndex, setOpenGroupIndex] = useState(null);
   const indicatorRef = useRef(null);
   const itemRefs = useRef([]);
+  const { pathname } = useLocation();
+  const { t, localize, homePath } = useLanguage();
+  const navItems = localize(navigations);
+  const pagePath = stripLanguage(pathname);
 
-  const isActive = (value) => value === `#` + activeSection;
-  const activeIndex = navigations.findIndex((navigation) =>
+  // Pages outside the home page highlight the section they belong to.
+  const routeSection = pagePath.startsWith("/achievements/")
+    ? "achievements"
+    : null;
+  const isActive = (value) =>
+    value === `#` + (routeSection ?? activeSection);
+  const activeIndex = navItems.findIndex((navigation) =>
     navigation.children
       ? navigation.children.some((child) => isActive(child.value))
       : isActive(navigation.value),
@@ -130,8 +144,9 @@ function Header() {
             isScrolled ? "py-3" : "py-4 desktop:py-6"
           }`}
         >
-          <a
-            href="/"
+          <Link
+            to={homePath}
+            reloadDocument={pagePath === "/"}
             className="group flex items-center gap-3 font-display text-lg font-bold text-text-primary no-underline desktop:text-xl"
           >
             <span
@@ -141,16 +156,16 @@ function Header() {
             <span>
               Fakhri Gajar<span className="text-primary">.</span>
             </span>
-          </a>
+          </Link>
 
-          <nav aria-label="Primary" className="hidden desktop:block">
+          <nav aria-label={t("header.primaryNav")} className="hidden desktop:block">
             <ul className="relative flex items-center gap-1 rounded-full border border-surface-border/80 bg-surface-card/60 p-1.5 shadow-card backdrop-blur-xl">
               <span
                 ref={indicatorRef}
                 aria-hidden="true"
                 className="absolute bottom-1.5 left-0 top-1.5 rounded-full bg-primary/10 opacity-0 ring-1 ring-inset ring-primary/25 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               ></span>
-              {navigations.map((navigation, index) => {
+              {navItems.map((navigation, index) => {
                 const setItemRef = (node) => {
                   itemRefs.current[index] = node;
                 };
@@ -178,8 +193,8 @@ function Header() {
                         <ul className="flex flex-col gap-1 rounded-2xl border border-surface-border bg-surface-card/95 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl">
                           {navigation.children.map((child) => (
                             <li key={child.value}>
-                              <a
-                                href={child.value}
+                              <SectionLink
+                                hash={child.value}
                                 className={`${
                                   isActive(child.value)
                                     ? "bg-primary/10 text-primary"
@@ -191,7 +206,7 @@ function Header() {
                                   aria-hidden="true"
                                   className="ri-arrow-right-up-line opacity-0 transition-all duration-300 group-hover/item:translate-x-0.5 group-hover/item:opacity-60"
                                 ></i>
-                              </a>
+                              </SectionLink>
                             </li>
                           ))}
                         </ul>
@@ -202,12 +217,12 @@ function Header() {
 
                 return (
                   <li key={navigation.value} ref={setItemRef}>
-                    <a
-                      href={navigation.value}
+                    <SectionLink
+                      hash={navigation.value}
                       className={`${desktopLinkClass(index === activeIndex)} no-underline`}
                     >
                       {navigation.label}
-                    </a>
+                    </SectionLink>
                   </li>
                 );
               })}
@@ -215,13 +230,14 @@ function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitch />
             <ThemeToggle />
             <div className="-mr-2 text-text-primary desktop:hidden">
               <Hamburger
                 toggled={isOpen}
                 size={22}
                 rounded
-                label="Toggle menu"
+                label={t("header.toggleMenu")}
                 toggle={(nextOpen) => {
                   setIsOpen(nextOpen);
                   if (!nextOpen) setOpenGroupIndex(null);
@@ -251,11 +267,11 @@ function Header() {
         ></div>
 
         <nav
-          aria-label="Mobile"
+          aria-label={t("header.mobileNav")}
           className="pointer-events-none relative flex h-full flex-col overflow-y-auto px-6 pb-10 pt-28"
         >
           <ul className="pointer-events-auto flex flex-col">
-            {navigations.map((navigation, index) => {
+            {navItems.map((navigation, index) => {
               const itemNumber = String(index + 1).padStart(2, "0");
               const isGroupOpen = openGroupIndex === index;
 
@@ -309,8 +325,8 @@ function Header() {
                           <ul className="flex flex-col pb-4 pl-9">
                             {navigation.children.map((child) => (
                               <li key={child.value}>
-                                <a
-                                  href={child.value}
+                                <SectionLink
+                                  hash={child.value}
                                   onClick={closeMenu}
                                   className={`${
                                     isActive(child.value)
@@ -319,7 +335,7 @@ function Header() {
                                   } block py-2.5 text-lg font-medium no-underline transition-colors hover:text-primary`}
                                 >
                                   {child.label}
-                                </a>
+                                </SectionLink>
                               </li>
                             ))}
                           </ul>
@@ -327,8 +343,8 @@ function Header() {
                       </div>
                     </>
                   ) : (
-                    <a
-                      href={navigation.value}
+                    <SectionLink
+                      hash={navigation.value}
                       onClick={closeMenu}
                       className={`${
                         index === activeIndex
@@ -340,7 +356,7 @@ function Header() {
                         {itemNumber}
                       </span>
                       {navigation.label}
-                    </a>
+                    </SectionLink>
                   )}
                 </li>
               );

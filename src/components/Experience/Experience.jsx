@@ -1,23 +1,26 @@
 import { experiences } from "../../data/constants";
 import ExperienceCard from "./ExperienceCard";
 import SectionHeading from "../Custom/SectionHeading";
+import { useLanguage } from "../../context/language";
 
 import "react-vertical-timeline-component/style.min.css";
 
 import { VerticalTimeline } from "react-vertical-timeline-component";
 
 function Experience() {
+  const { t, localize } = useLanguage();
+
   return (
     <section id="experience" className="overflow-hidden">
       <div className="container-page flex flex-col items-center gap-14">
         <SectionHeading
-          title="My"
-          highlight="Journey"
-          description="Here's a timeline of my professional experience and the milestones along my journey so far."
+          title={t("experience.title")}
+          highlight={t("experience.highlight")}
+          description={t("experience.description")}
         />
 
         <VerticalTimeline className="journey-timeline">
-          {experiences.map((experience, index) => (
+          {localize(experiences).map((experience, index) => (
             <ExperienceCard key={index} experienceList={experience} />
           ))}
         </VerticalTimeline>

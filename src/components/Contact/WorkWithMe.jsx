@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Modal } from "antd";
 import { contactDetail } from "../../data/constants";
+import { useLanguage } from "../../context/language";
 
 const email = contactDetail.infos.find(
   (info) => info.icon === "ri-mail-line",
 ).label;
 
 function WorkWithMe() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -22,11 +24,13 @@ function WorkWithMe() {
           className="ri-briefcase-line text-lg transition-transform duration-300 group-hover:-rotate-12"
           aria-hidden="true"
         ></i>
-        Work with me
+        {t("workWithMe.button")}
       </button>
 
       <Modal
-        title={<span className="font-display text-xl">Work with me</span>}
+        title={
+          <span className="font-display text-xl">{t("workWithMe.button")}</span>
+        }
         open={isOpen}
         onCancel={() => setIsOpen(false)}
         footer={null}
@@ -35,7 +39,7 @@ function WorkWithMe() {
       >
         <div>
           <p className="mb-5 text-sm text-text-secondary">
-            Choose how you’d like to get in touch.
+            {t("workWithMe.intro")}
           </p>
           <div className="flex flex-col gap-3">
             <a

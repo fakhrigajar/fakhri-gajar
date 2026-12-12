@@ -1,9 +1,13 @@
-export function formatDateRange(date) {
-  if (!date) return "";
-  if (typeof date === "string") return date;
+import { localizeDate } from "../i18n/languages";
 
-  const { start = "", end = "", ongoing = false } = date;
-  if (ongoing) return start ? `${start} - Present` : "Present";
+// `present` is the word for an ongoing range, in the page's language.
+export function formatDateRange(date, lang = "en", present = "Present") {
+  if (!date) return "";
+  if (typeof date === "string") return localizeDate(date, lang);
+
+  const start = localizeDate(date.start, lang) || "";
+  const end = localizeDate(date.end, lang) || "";
+  if (date.ongoing) return start ? `${start} - ${present}` : present;
   if (start && end && start !== end) return `${start} - ${end}`;
   return start || end || "";
 }

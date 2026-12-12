@@ -1,8 +1,10 @@
 import PropTypes from "prop-types";
 import { VerticalTimelineElement } from "react-vertical-timeline-component";
 import { formatDateRange } from "../../lib/dateRange";
+import { useLanguage } from "../../context/language";
 
 function ExperienceCard({ experienceList }) {
+  const { lang, t } = useLanguage();
   const { image, company, position, date, skills = [] } = experienceList;
   const isOngoing = typeof date === "object" && date?.ongoing;
 
@@ -12,7 +14,7 @@ function ExperienceCard({ experienceList }) {
       date={
         <span className="inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card/80 px-3 py-1 font-mono text-xs backdrop-blur">
           <i aria-hidden="true" className="ri-calendar-line text-primary"></i>
-          {formatDateRange(date)}
+          {formatDateRange(date, lang, t("experience.present"))}
         </span>
       }
       icon={
@@ -34,7 +36,7 @@ function ExperienceCard({ experienceList }) {
           {isOngoing && (
             <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
               <span className="live-dot"></span>
-              Current
+              {t("experience.current")}
             </span>
           )}
         </div>
